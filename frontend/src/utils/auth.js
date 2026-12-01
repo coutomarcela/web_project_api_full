@@ -1,6 +1,6 @@
 class Auth {
   constructor() {
-    this._url = "http://localhost:3001";
+    this._url = import.meta.env.VITE_API_URL;
     this._headers = { "Content-Type": "application/json" };
   }
 

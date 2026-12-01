@@ -137,7 +137,7 @@ class Api {
 
 //objeto api feito com o molde da classe Api
 const api = new Api({
-  baseUrl: "http://localhost:3001",
+  baseUrl: import.meta.env.VITE_API_URL,
   headers: {
     authorization: "cd7b4772-8ee3-46bb-b131-583b530691b4",
     "Content-Type": "application/json",
