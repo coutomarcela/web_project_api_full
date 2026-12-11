@@ -72,5 +72,3 @@ module.exports.validateCardDislike = celebrate({
     cardId: Joi.string().hex().length(24).required(),
   }),
 });
-
-module.exports = { validateURL };
