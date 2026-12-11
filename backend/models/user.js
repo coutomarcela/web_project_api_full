@@ -1,19 +1,19 @@
-const validator = require('validator');
+const validator = require("validator");
 
-const mongoose = require('mongoose');
+const mongoose = require("mongoose");
 
 const userSchema = new mongoose.Schema({
   name: {
     type: String,
     minlength: 2,
     maxlength: 30,
-    default: 'Ana',
+    default: "Ana",
   },
   about: {
     type: String,
     minlength: 2,
     maxlength: 30,
-    default: 'Ana',
+    default: "Ana",
   },
   avatar: {
     type: String,
@@ -26,7 +26,7 @@ const userSchema = new mongoose.Schema({
       message: (props) => `${props.value} não é uma URL válida!`,
     },
     default:
-      'https://f.i.uol.com.br/fotografia/2026/08/20/17872590786a8768c6bc8f4_1787259078_3x2_md.jpg',
+      "https://f.i.uol.com.br/fotografia/2026/08/20/17872590786a8768c6bc8f4_1787259078_3x2_md.jpg",
   },
   email: {
     type: String,
@@ -34,7 +34,7 @@ const userSchema = new mongoose.Schema({
     unique: true,
     validate: {
       validator: (v) => validator.isEmail(v),
-      message: 'O e-mail fornecido não é válido',
+      message: "O e-mail fornecido não é válido",
     },
   },
   password: {
@@ -44,6 +44,6 @@ const userSchema = new mongoose.Schema({
   },
 });
 
-const user = mongoose.model('user', userSchema);
+const user = mongoose.model("user", userSchema);
 
 module.exports = user;

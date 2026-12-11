@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+const mongoose = require("mongoose");
 
 const cardSchema = new mongoose.Schema({
   name: {
@@ -17,17 +17,17 @@ const cardSchema = new mongoose.Schema({
       },
       message: (props) => `${props.value} não é uma URL válida!`,
     },
-    required: [true, 'Insira URL da imagem'],
+    required: [true, "Insira URL da imagem"],
   },
   owner: {
     type: mongoose.Schema.Types.ObjectId,
     required: true,
-    ref: 'user',
+    ref: "user",
   },
-  likes: [{ type: mongoose.Schema.Types.ObjectId, ref: 'user' }],
+  likes: [{ type: mongoose.Schema.Types.ObjectId, ref: "user" }],
   createdAt: { type: Date, default: Date.now },
 });
 
-const card = mongoose.model('card', cardSchema);
+const card = mongoose.model("card", cardSchema);
 
 module.exports = card;

@@ -3,26 +3,26 @@ const jwt = require("jsonwebtoken");
 const User = require("../models/user");
 
 // rota todos os users
-module.exports.getUsers = (req, res, next) => {
+module.exports.getUsers = (req, res) => {
   User.find({})
     .then((users) => res.send(users))
-    .catch((err) => res.status(500).send({ message: "Erro no servidor" }));
+    .catch((err) => res.status(500).send({ message: `Erro no servidor: ${err}` }));
 };
 
 // rota criar user
 module.exports.newUser = (req, res, next) => {
-  const { name, about, avatar, email, password } = req.body;
+  const {
+    name, about, avatar, email, password,
+  } = req.body;
   bcrypt
-    .hash(req.body.password, 10)
-    .then((hash) =>
-      User.create({
-        email,
-        password: hash,
-        name,
-        about,
-        avatar,
-      }),
-    )
+    .hash(password, 10)
+    .then((hash) => User.create({
+      email,
+      password: hash,
+      name,
+      about,
+      avatar,
+    }))
     .then((user) => {
       res.status(201).send({
         email: user.email,
@@ -87,11 +87,9 @@ module.exports.editAvatar = (req, res, next) => {
 // controller login
 module.exports.login = (req, res, next) => {
   const { email, password } = req.body;
-  console.log(email);
   User.findOne({ email })
     .select("+password")
     .then((user) => {
-      console.log(user);
       if (!user) {
         const error = new Error("Email ou senha incorretos");
         error.statusCode = 401;
@@ -123,8 +121,8 @@ module.exports.login = (req, res, next) => {
 
 // rota getMyUser
 module.exports.getMyUser = (req, res, next) => {
-  // propriedade _id está rem req.user devido à autenticação realizada quando a rota é chamada, antes de executar getMyUser
-  console.log("PASSOU AQUI");
+  // propriedade _id está rem req.user devido à autenticação
+  // realizada quando a rota é chamada, antes de executar getMyUser
   const { _id } = req.user;
   User.findById(_id)
     .orFail(() => {

@@ -1,7 +1,7 @@
-const { celebrate } = require("celebrate");
+const { celebrate, Joi } = require("celebrate");
 const validator = require("validator");
 
-module.exports.validateURL = (value, helpers) => {
+const validateURL = (value, helpers) => {
   if (validator.isURL(value)) {
     return value;
   }
@@ -42,7 +42,7 @@ module.exports.validateEditProfile = celebrate({
   }),
 });
 
-//rota new card
+// rota new card
 module.exports.validateCardBody = celebrate({
   body: Joi.object().keys({
     name: Joi.string().min(2).max(30).required(),
@@ -52,23 +52,25 @@ module.exports.validateCardBody = celebrate({
   }),
 });
 
-//rota delete card
+// rota delete card
 module.exports.validateCardDeletion = celebrate({
   params: Joi.object().keys({
     cardId: Joi.string().hex().length(24).required(),
   }),
 });
 
-//rota like card
+// rota like card
 module.exports.validateCardLike = celebrate({
   params: Joi.object().keys({
     cardId: Joi.string().hex().length(24).required(),
   }),
 });
 
-//rota dislike card
+// rota dislike card
 module.exports.validateCardDislike = celebrate({
   params: Joi.object().keys({
     cardId: Joi.string().hex().length(24).required(),
   }),
 });
+
+module.exports = { validateURL };

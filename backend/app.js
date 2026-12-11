@@ -34,10 +34,11 @@ app.use(
   }),
 );
 
-app
-  .options("*", cors())
+// app
+//   .options("*", cors())
 
-  // permite que o express leia json e permite armazenar um objeto json no corpo da requisição - req.body
+  // permite que o express leia json e
+  // permite armazenar um objeto json no corpo da requisição - req.body
   .app.use(express.json());
 
 app.use(requestLogger);
@@ -58,7 +59,6 @@ app.use(errors());
 
 // middleware global de tratamento de erro
 app.use((error, req, res, next) => {
-  console.log(error);
   // erro quando o id tem formato válido, mas não existe um usuário com esse id
   if (error.statusCode === 404) {
     res.status(404).send({ message: "Card não encontrado" });
@@ -83,6 +83,7 @@ app.use((error, req, res, next) => {
   }
 
   res.status(500).send({ message: "Erro no Servidor" });
+  next();
 });
 
 app.listen(PORT, () => {

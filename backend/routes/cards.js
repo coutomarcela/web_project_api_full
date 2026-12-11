@@ -12,10 +12,17 @@ const {
 
 const { authorization } = require("../middlewares/auth");
 
+const {
+  validateCardBody,
+  validateCardDeletion,
+  validateCardLike,
+  validateCardDislike,
+} = require("../middlewares/validation");
+
 // rota all cards
 router.get("/", getCards);
 
-//validar as rotas daqui pra baixo no arquivo validation.js
+// validar as rotas daqui pra baixo no arquivo validation.js
 // rota new card
 router.post("/", authorization, validateCardBody, newCard);
 

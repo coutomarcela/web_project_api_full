@@ -1,4 +1,4 @@
-const Card = require('../models/card');
+const Card = require("../models/card");
 
 // rota retornar todos os cards
 module.exports.getCards = (req, res, next) => {
@@ -26,7 +26,7 @@ module.exports.newCard = (req, res, next) => {
 module.exports.deleteCard = (req, res, next) => {
   Card.findById(req.params.cardId)
     .orFail(() => {
-      const error = new Error('Nenhum card foi encontrado');
+      const error = new Error("Nenhum card foi encontrado");
       error.statusCode = 404;
       throw error;
     })
@@ -35,7 +35,7 @@ module.exports.deleteCard = (req, res, next) => {
         card.deleteOne();
         res.send(card);
       } else {
-        const error = new Error('Operação não autorizada');
+        const error = new Error("Operação não autorizada");
         error.statusCode = 403;
         throw error;
       }
@@ -53,7 +53,7 @@ module.exports.likeCard = (req, res, next) => {
     { new: true },
   )
     .orFail(() => {
-      const error = new Error('Nenhum card foi encontrado');
+      const error = new Error("Nenhum card foi encontrado");
       error.statusCode = 404;
       throw error;
     })
@@ -73,7 +73,7 @@ module.exports.dislikeCard = (req, res, next) => {
     { new: true },
   )
     .orFail(() => {
-      const error = new Error('Nenhum card foi encontrado');
+      const error = new Error("Nenhum card foi encontrado");
       error.statusCode = 404;
       throw error;
     })
