@@ -37,9 +37,9 @@ app.use(
 // app
 //   .options("*", cors())
 
-  // permite que o express leia json e
-  // permite armazenar um objeto json no corpo da requisição - req.body
-  .app.use(express.json());
+// permite que o express leia json e
+// permite armazenar um objeto json no corpo da requisição - req.body
+app.use(express.json());
 
 app.use(requestLogger);
 
