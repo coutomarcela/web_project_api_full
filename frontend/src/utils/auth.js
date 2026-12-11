@@ -1,14 +1,14 @@
 class Auth {
   constructor() {
     this._url = import.meta.env.VITE_API_URL;
-    this._headers = { "Content-Type": "application/json" };
+    this._headers = { 'Content-Type': 'application/json' };
   }
 
   async signIn(email, password) {
     //fetch: 1o parametro é endpoint e o 2o é o objeto de configuração do fetch
     //método patrão do fetch é get
     const res = await fetch(`${this._url}/users/login`, {
-      method: "POST",
+      method: 'POST',
       headers: this._headers,
       body: JSON.stringify({
         email,
@@ -25,7 +25,7 @@ class Auth {
     //fetch: 1o parametro é endpoint e o 2o é o objeto de configuração do fetch
     //método patrão do fetch é get
     const res = await fetch(`${this._url}/users/register`, {
-      method: "POST",
+      method: 'POST',
       headers: this._headers,
       body: JSON.stringify({
         email,
@@ -43,7 +43,7 @@ class Auth {
     //fetch: 1o parametro é endpoint e o 2o é o objeto de configuração do fetch
     //método padrão do fetch é get
     const res = await fetch(`${this._url}/users/me`, {
-      method: "GET",
+      method: 'GET',
       headers: {
         //... para pegar apenas o conteúdo do objeto
         ...this._headers,

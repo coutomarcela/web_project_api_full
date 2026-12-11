@@ -4,6 +4,14 @@ class Api {
     this._headers = options.headers;
   }
 
+  setToken(token) {
+    if (token) {
+      this._headers.Authorization = `Bearer ${token}`;
+    } else {
+      delete this._headers.Authorization;
+    }
+  }
+
   getInitialCards() {
     return fetch(`${this._url}/cards`, {
       headers: this._headers,
@@ -31,7 +39,7 @@ class Api {
   //editar as informações do usuário
   async editUserInfo(name, about) {
     const res = await fetch(`${this._url}/users/me`, {
-      method: "PATCH",
+      method: 'PATCH',
       headers: this._headers,
       body: JSON.stringify({
         name: name,
@@ -47,7 +55,7 @@ class Api {
   //editar informações do avatar:
   async editUserAvatar(url) {
     const res = await fetch(`${this._url}/users/me/avatar`, {
-      method: "PATCH",
+      method: 'PATCH',
       headers: this._headers,
       body: JSON.stringify({ avatar: url }),
     });
@@ -60,7 +68,7 @@ class Api {
   //envia o cartão para o servidor, o servidor cria o cartão e devolve os dados do cartão criado. NÃO ADICIONA O CARTÃO NO HTML VISÍVEL
   addCard(name, link) {
     return fetch(`${this._url}/cards`, {
-      method: "POST",
+      method: 'POST',
       headers: this._headers,
       body: JSON.stringify({
         name: name,
@@ -76,7 +84,7 @@ class Api {
 
   addLike(id) {
     return fetch(`${this._url}/cards/${id}/likes`, {
-      method: "PUT",
+      method: 'PUT',
       headers: this._headers,
     }).then((res) => {
       if (res.ok) {
@@ -88,7 +96,7 @@ class Api {
 
   removeLike(id) {
     return fetch(`${this._url}/cards/${id}/likes`, {
-      method: "DELETE",
+      method: 'DELETE',
       headers: this._headers,
     }).then((res) => {
       if (res.ok) {
@@ -109,7 +117,7 @@ class Api {
 
   deleteCard(id) {
     return fetch(`${this._url}/cards/${id}`, {
-      method: "DELETE",
+      method: 'DELETE',
       headers: this._headers,
     }).then((res) => {
       if (res.ok) {
@@ -121,7 +129,7 @@ class Api {
 
   editProfileAvatar(link) {
     return fetch(`${this._url}/users/me/avatar`, {
-      method: "PATCH",
+      method: 'PATCH',
       headers: this._headers,
       body: JSON.stringify({
         avatar: link,
@@ -139,8 +147,7 @@ class Api {
 const api = new Api({
   baseUrl: import.meta.env.VITE_API_URL,
   headers: {
-    authorization: "cd7b4772-8ee3-46bb-b131-583b530691b4",
-    "Content-Type": "application/json",
+    'Content-Type': 'application/json',
   },
 });
 

@@ -1,46 +1,47 @@
-import ImagePopup from "../Popup/components/ImagePopup/ImagePopup";
-import { useContext } from "react";
-import { CurrentUserContext } from "../../../../contexts/CurrentUserContext";
+import ImagePopup from '../Popup/components/ImagePopup/ImagePopup';
+import { useContext } from 'react';
+import { CurrentUserContext } from '../../../../contexts/CurrentUserContext';
 
 export default function Card(props) {
   const card = props.card;
-  const { name, link, isLiked } = card;
+  const { name, link } = card;
   const { handleOpenPopup } = props;
   const { onCardLike } = props;
-  const { onCardDelete } = props;
+  const { onRequestCardDelete } = props;
   const imageComponent = { children: <ImagePopup name={name} link={link} /> };
-  const cardLikeButtonClassName = `card__like-button ${
-    isLiked ? "card__like-button_is-active" : ""
-  }`;
   const { currentUser } = useContext(CurrentUserContext);
+  const isLiked = card.likes.includes(currentUser._id);
+  const cardLikeButtonClassName = `card__like-button ${
+    isLiked ? 'card__like-button_is-active' : ''
+  }`;
 
   const handleLikeClick = () => {
     onCardLike(card);
   };
 
   const handleDeleteCard = () => {
-    onCardDelete(card);
+    onRequestCardDelete(card);
   };
 
   return (
-    <li className="card">
+    <li className='card'>
       <img
-        className="card__image"
+        className='card__image'
         src={link}
-        alt=""
+        alt=''
         onClick={() => handleOpenPopup(imageComponent)}
       />
       <button
-        aria-label="Delete card"
-        className="card__delete-button"
-        type="button"
+        aria-label='Delete card'
+        className='card__delete-button'
+        type='button'
         onClick={handleDeleteCard}
       />
-      <div className="card__description">
-        <h2 className="card__title">{name}</h2>
+      <div className='card__description'>
+        <h2 className='card__title'>{name}</h2>
         <button
-          aria-label="Like card"
-          type="button"
+          aria-label='Like card'
+          type='button'
           className={cardLikeButtonClassName}
           onClick={handleLikeClick}
         />

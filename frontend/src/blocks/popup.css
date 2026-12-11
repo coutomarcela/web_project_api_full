@@ -31,6 +31,17 @@
   cursor: pointer;
 }
 
+.popup__button_type_secondary {
+  margin-top: 12px;
+  background-color: white;
+  border: 1px solid #000;
+  color: #000;
+}
+
+.popup__button_type_secondary:hover {
+  background-color: #f2f2f2;
+}
+
 .popup__button:disabled {
   background-color: white;
   border: 1px solid gray;

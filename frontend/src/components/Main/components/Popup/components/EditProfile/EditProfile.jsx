@@ -1,11 +1,11 @@
-import { useState, useContext, useRef } from "react";
-import { CurrentUserContext } from "../../../../../../contexts/CurrentUserContext";
+import { useState, useContext, useRef } from 'react';
+import { CurrentUserContext } from '../../../../../../contexts/CurrentUserContext';
 
 export default function EditProfile() {
   const userContext = useContext(CurrentUserContext); // Obtém o objeto de usuário atual
   const { currentUser, handleUpdateUser } = userContext;
-  const [name, setName] = useState(currentUser.name ?? "");
-  const [description, setDescription] = useState(currentUser.about ?? "");
+  const [name, setName] = useState(currentUser.name ?? '');
+  const [description, setDescription] = useState(currentUser.about ?? '');
   const avatarRef = useRef();
 
   const handleNameChange = (event) => {
@@ -24,44 +24,44 @@ export default function EditProfile() {
 
   return (
     <form
-      className="popup__form"
-      name="profile-form"
-      id="edit-profile-form"
+      className='popup__form'
+      name='profile-form'
+      id='edit-profile-form'
       noValidate
       onSubmit={handleSubmit}
     >
-      <label className="popup__field">
+      <label className='popup__field'>
         <input
-          className="popup__input popup__input_type_name"
-          id="name"
-          maxLength="40"
-          minLength="2"
-          name="name"
-          placeholder="Name"
+          className='popup__input popup__input_type_name'
+          id='name'
+          maxLength='40'
+          minLength='2'
+          name='name'
+          placeholder='Name'
           required
-          type="text"
+          type='text'
           value={name}
           onChange={handleNameChange}
         />
-        <span className="popup__error" id="name-error"></span>
+        <span className='popup__error' id='name-error'></span>
       </label>
-      <label className="popup__field">
+      <label className='popup__field'>
         <input
-          className="popup__input popup__input_type_description"
-          id="profile-description"
-          maxLength="200"
-          minLength="2"
-          name="description"
-          placeholder="Description"
+          className='popup__input popup__input_type_description'
+          id='profile-description'
+          maxLength='200'
+          minLength='2'
+          name='description'
+          placeholder='Description'
           required
-          type="text"
+          type='text'
           value={description}
           onChange={handleDescriptionChange}
         />
-        <span className="popup__error" id="profile-description-error"></span>
+        <span className='popup__error' id='profile-description-error'></span>
       </label>
 
-      <button className="button popup__button" type="submit">
+      <button className='button popup__button' type='submit'>
         Salvar
       </button>
     </form>
